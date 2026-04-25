@@ -24,8 +24,17 @@ def generate_retail_data():
 df = generate_retail_data()
 
 # --- Sidebar Navigation ---
-st.sidebar.title("Data Pipeline Phases")
-phase = st.sidebar.radio("Navigate to:", [
+st.sidebar.title("🚀 Big Data Project")
+
+# --- Team Members Section ---
+with st.sidebar.expander("👥 Project Team", expanded=True):
+    st.write("- **Aravindswamy**")
+    st.write("- **Mithun**")
+    st.write("- **Gokul Ganesh**")
+    st.write("- **Mohanraaji**")
+
+st.sidebar.markdown("---")
+phase = st.sidebar.radio("Navigate to Phases:", [
     "Project Overview",
     "Phase 1: HDFS Ingestion",
     "Phase 2: Hive Warehousing",
@@ -40,6 +49,7 @@ phase = st.sidebar.radio("Navigate to:", [
 if phase == "Project Overview":
     st.title("🛒 End-to-End Big Data Pipeline: Retail Analytics")
     st.write("This dashboard simulates a complete big data architecture using the Hadoop ecosystem.")
+    
     st.markdown("""
     ### Architecture Components:
     * **Data Ingestion:** Hadoop Distributed File System (HDFS)
@@ -182,11 +192,11 @@ elif phase == "Phase 6: Insights & Recommendations":
     st.subheader("Key Findings")
     st.markdown("""
     1. **Platform Dominance:** Mobile App transactions outpace Web by a significant margin, but Web transactions have a 15% higher average order value.
-    2. **Churn Indicators:** Customers who purchase exclusively in the 'Beauty' and 'Sports' categories have the highest churn rate (indicated by our ML model).
+    2. **Churn Indicators:** Customers who purchase exclusively in the 'Beauty' and 'Sports' categories have the highest churn rate.
     3. **Peak Volume:** Real-time stream analysis indicates transaction volume spikes dramatically between 6 PM and 9 PM EST.
     """)
     
     st.subheader("Business Recommendations")
-    st.info("**1. Targeted Retention:** Deploy automated discount codes to 'Beauty' and 'Sports' shoppers who haven't made a purchase in 30 days to combat the high churn rate.")
-    st.info("**2. App Upselling:** Implement a 'Frequently Bought Together' feature specifically on the Mobile App to bridge the average order value gap with the Web platform.")
-    st.info("**3. Resource Scaling:** Auto-scale the backend server instances at 5 PM EST daily to handle the 6 PM - 9 PM transactional spike without latency.")
+    st.info("**1. Targeted Retention:** Deploy automated discount codes to 'Beauty' and 'Sports' shoppers.")
+    st.info("**2. App Upselling:** Implement a 'Frequently Bought Together' feature on the Mobile App.")
+    st.info("**3. Resource Scaling:** Auto-scale backend server instances at 5 PM EST daily.")
